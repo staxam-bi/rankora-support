@@ -15,7 +15,7 @@ GitHub's REST/GraphQL API does not support creating or deleting Discussion categ
 | --- | --- | --- | --- | --- |
 | **Announcements** | Announcement (maintainers only) | No | Official release notes (`1.0.0.1`, future releases), certification updates, and known-issue advisories | *(Maintainer posts only)* |
 | **Q&A** | Question / Answer | **Yes** | Setup help, field binding (`Category`, `Period`, `Values`, `Theme Mode`), RTL/Arabic configuration | `.github/DISCUSSION_TEMPLATE/q-a.yml` |
-| **Troubleshooting & Workarounds** | Question / Answer | **Yes** | Host behavior, sorting (`Sort by column`), `No data` (`0` rank), contrast tuning, format migration | `.github/DISCUSSION_TEMPLATE/troubleshooting.yml` |
+| **Troubleshooting & Workarounds** | Question / Answer | **Yes** | Host behavior, sorting (`Sort by column`), `No data` (`0` rank), contrast tuning, format migration | `.github/DISCUSSION_TEMPLATE/troubleshooting-workarounds.yml` |
 | **Ideas** | Open-ended discussion | No | Feature requests and reporting workflow enhancements | `.github/DISCUSSION_TEMPLATE/ideas.yml` |
 
 **Recommended defaults to disable/delete in UI:** `General`, `Polls`, `Show and tell` (keeps community channels focused and prevents unmoderated off-topic threads).
