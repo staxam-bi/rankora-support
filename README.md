@@ -1,6 +1,6 @@
 <p align="left">
   <a href="https://staxam.com/products/rankora/">
-    <img src="assets/staxam-mark.svg" alt="STAXAM logo" width="44" height="44" />
+    <img src="assets/rankora-icon.png" alt="STAXAM - Rankora icon" width="48" height="48" />
   </a>
 </p>
 
@@ -35,7 +35,7 @@ Official public documentation, release notes, known behaviors, issue tracker, an
 | Attribute | Verified Public Status |
 | --- | --- |
 | **Product Name** | STAXAM - Rankora (`rankoraBCE7F18D12B24BCAB6515AF33C5F292B`) |
-| **Publisher** | **STAXAM** *(see [Legal Notices](https://staxam.com/notices/) & [Privacy Policy](https://staxam.com/products/rankora/privacy/))* |
+| **Publisher** | <a href="https://staxam.com"><img src="assets/staxam-mark.svg" alt="STAXAM logo" width="16" height="16" /></a> **STAXAM** *(see [Legal Notices](https://staxam.com/notices/) & [Privacy Policy](https://staxam.com/products/rankora/privacy/))* |
 | **Product Family** | Standalone visual — separate from the upcoming 13-component **STAXAM BI Components** suite |
 | **Pricing & Licensing** | **Free** (no paid tier, trial, license check, or activation) |
 | **Latest Version** | **1.0.0.1** (Marketplace updated `2026-11-25`) |
