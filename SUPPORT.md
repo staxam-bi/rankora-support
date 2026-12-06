@@ -1,19 +1,25 @@
 # Support — STAXAM - Rankora
 
-## Where to Get Help
+## Public & Private Support Channels
 
 1. **Product Documentation:**
    - [Getting Started & Practice Dataset](docs/getting-started.md) ([العربية](docs/getting-started.ar.md))
    - [FAQs & Troubleshooting](docs/faq-and-troubleshooting.md) ([العربية](docs/faq-and-troubleshooting.ar.md))
-   - [Known Issues & Platform Limits](docs/known-issues.md) ([العربية](docs/known-issues.ar.md))
-   - [Release Notes](docs/release-notes.md) ([العربية](docs/release-notes.ar.md))
+   - [Confirmed Behavior, Limitations & Unverified Scope](docs/known-issues.md) ([العربية](docs/known-issues.ar.md))
+   - [Versioned Release Notes](docs/release-notes.md) ([العربية](docs/release-notes.ar.md))
    - [Official STAXAM Support Portal](https://staxam.com/support/#support-rankora) ([العربية](https://staxam.com/ar/support/#support-rankora))
-2. **Public Issue Tracker (Synthetic Data Only):**
-   - Use [Issues](../../issues/new/choose) for reproducible defects (`Bug Report`), enhancements (`Feature Request`), or doc/translation fixes (`Documentation Issue`).
-3. **Public Q&A & Ideas (When Enabled by Maintainers):**
-   - Use [Discussions](../../discussions) for setup questions and ideas.
+2. **Public Moderated Discussions (Synthetic Data Only):**
+   - [Announcements](https://github.com/staxam-bi/rankora-support/discussions/categories/announcements) *(maintainer release & policy notices)*
+   - [Q&A](https://github.com/staxam-bi/rankora-support/discussions/new?category=q-a) *(setup & field-binding questions)*
+   - [Troubleshooting & Workarounds](https://github.com/staxam-bi/rankora-support/discussions/new?category=troubleshooting-workarounds) *(sorting, blanks, contrast, formatting)*
+   - [Ideas](https://github.com/staxam-bi/rankora-support/discussions/new?category=ideas) *(enhancement proposals)*
+3. **Public Issue Tracker (Synthetic Data Only):**
+   - [Bug Report](https://github.com/staxam-bi/rankora-support/issues/new?template=bug-report.yml)
+   - [Feature Request](https://github.com/staxam-bi/rankora-support/issues/new?template=feature-request.yml)
+   - [Documentation / Translation Issue](https://github.com/staxam-bi/rankora-support/issues/new?template=documentation-issue.yml)
 4. **Private Support Channel (Email):**
-   - Email **`support@staxam.com`** (sole private support channel; there is no phone line, live chat, or web form).
+   - **`support@staxam.com`** is the **sole private support channel** (there is no phone line, live chat, or web contact form).
+   - STAXAM maintainers monitor repository notifications and the `support@staxam.com` mailbox.
 
 ## Before Contacting Support
 

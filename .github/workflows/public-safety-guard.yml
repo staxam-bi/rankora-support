@@ -16,28 +16,52 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check for forbidden binaries, secrets, and private references
-        shell: bash
+      - name: Run generic log-safe publication checks
+        shell: python
         run: |
-          set -euo pipefail
-          # 1. Block visual packages, reports, env/key files
-          forbidden_files=$(find . -maxdepth 5 -not -path './.git/*' \( \
-            -iname '*.pbiviz' -o -iname '*.pbix' -o -iname '*.pbip' -o \
-            -iname '*.env' -o -iname '*.dev.vars*' -o -iname '*.pem' -o \
-            -iname '*.key' -o -iname '*.pfx' -o -iname '*.p12' \
-          \))
-          if [ -n "$forbidden_files" ]; then
-            echo "ERROR: Forbidden file(s) detected in public support repository:"
-            echo "$forbidden_files"
-            exit 1
-          fi
+          import pathlib, re, sys
 
-          # 2. Scan text content for private repo names, local paths, or secret prefixes
-          if grep -rnE \
-            '(Ahmed-M-Abdelkader/rankora|A-M-Abdelkader/rankora-certification|ui-components-power-bi-visual|staxam-platform|staxam-staging-deploy|staxam-product-support|D:\\Claude\\|C:\\Users\\|gho_[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)' \
-            --exclude-dir=.git --exclude=public-safety-guard.yml .; then
-            echo "ERROR: Prohibited private reference or credential pattern detected."
-            exit 1
-          fi
+          root = pathlib.Path(".")
+          forbidden_exts = {
+              ".pbiviz", ".pbix", ".pbip", ".pbit",
+              ".env", ".pem", ".key", ".pfx", ".p12",
+              ".zip", ".rar", ".7z", ".tar", ".gz",
+          }
+          forbidden_names = {"LICENSE", "LICENSE.md"}
 
-          echo "Public safety checks passed."
+          # Generic rules only; never print matching line text or candidate secret values to CI logs.
+          rules = [
+              ("CREDENTIAL_TOKEN", re.compile(r"\b(?:gh[opsru]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z\-_]{30,}|sk-[A-Za-z0-9]{20,})\b")),
+              ("PRIVATE_KEY_HEADER", re.compile(r"-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----")),
+              ("WORKSTATION_PATH", re.compile(r"(?:[A-Za-z]:\\(?:Users|Claude|Projects|Work)\\|/(?:Users|home)/[A-Za-z0-9._-]+/)")),
+              ("UNREPLACED_TEMPLATE_TOKEN", re.compile(r"\{\{[A-Z0-9_]+\}\}")),
+          ]
+
+          findings = []
+          for p in sorted(root.rglob("*")):
+              if not p.is_file() or ".git" in p.parts:
+                  continue
+              rel = p.as_posix()
+              if p.suffix.lower() in forbidden_exts or ".dev.vars" in p.name.lower():
+                  findings.append(f"FORBIDDEN_BINARY_OR_SECRET_FILE at {rel}")
+                  continue
+              if p.name in forbidden_names:
+                  findings.append(f"DISALLOWED_OSS_LICENSE_FILE at {rel}")
+              if rel == ".github/workflows/public-safety-guard.yml":
+                  continue
+              try:
+                  text = p.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  continue
+              for idx, line in enumerate(text.splitlines(), start=1):
+                  for rule_id, pattern in rules:
+                      if pattern.search(line):
+                          findings.append(f"{rule_id} at {rel}:{idx}")
+
+          if findings:
+              print(f"Publication safety check failed ({len(findings)} finding(s)):")
+              for item in findings:
+                  print(f" - {item}")
+              sys.exit(1)
+
+          print("Publication safety checks passed (0 findings).")

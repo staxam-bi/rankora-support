@@ -1,57 +1,48 @@
-# Known Issues, Limitations & Verification Boundaries — STAXAM - Rankora
+# Confirmed Behavior, Limitations & Unverified Scope — STAXAM - Rankora
 
-> **Sources:** [Rankora Limitations](https://staxam.com/products/rankora/#rankora-limitations) · [Support Portal](https://staxam.com/support/#support-rankora) · [Rankora Privacy Policy](https://staxam.com/products/rankora/privacy/) · [OKVIZ Assessment](https://okviz.com/review/staxamrankora/) · [النسخة العربية](known-issues.ar.md)
+> **Authoritative Sources:** [Rankora Limitations](https://staxam.com/products/rankora/#rankora-limitations) · [Support Portal](https://staxam.com/support/#support-rankora) · [Rankora Privacy Policy](https://staxam.com/products/rankora/privacy/) · Rankora `1.0.0.1` packaged capabilities ([Sample PBIX](https://customvisualspackages.powerbi.com/publishedpackages/rankoraBCE7F18D12B24BCAB6515AF33C5F292B.1.0.0.1.pbix)) · [النسخة العربية](known-issues.ar.md)
 
-This page documents **verified limitations, behavioral nuances, and unverified platform areas** for STAXAM - Rankora (`1.0.0.1`).
+This page distinguishes **confirmed Rankora `1.0.0.1` behavior**, **documented limitations**, and **unverified platform acceptance** based on STAXAM documentation and the published `1.0.0.1` package metadata.
 
 ---
 
-## 1. Data & Ranking Behavior
+## 1. Confirmed Product Behavior (`1.0.0.1`)
 
-| Behavior | Documented Detail |
+Verified from published STAXAM documentation and the packaged `1.0.0.1` visual capabilities (`rankoraBCE7F18D12B24BCAB6515AF33C5F292B`):
+
+| Area | Confirmed Behavior |
 | --- | --- |
-| **Blank (`No data`) values rank as `0`** | A blank observation displays as `No data` and leaves a gap in the historical line, **but its ranking value is treated as zero (`0`)**. When negative values exist, a blank can rank ahead of negative numbers. Inspect source values before applying filters. |
-| **Line chart shows values, not ordinal ranks** | Ranked bars order categories by value per period, while the line chart plots the **measure values** over time (not `1st, 2nd, 3rd` ordinal rank trajectories). |
-| **Non-numeric text period sorting** | Numbers, dates, and all-numeric text sort by value. Other text (such as month names) keeps Power BI's supply order. Use **Sort by column** in Power BI. |
-| **Ties (equal values)** | Equal values keep the order Power BI supplies. |
-| **Loaded data ceilings** | Bars and lines each support **Top N `1–50`**. The data model keeps the **top `300` categories** (category truncation displays **no** notice). Periods load in **windows of `100`** with up to **`24` further requests** (a partial-data notice appears only if period loading stops early). |
+| **Field Roles (`dataRoles`)** | Single-field wells (`max: 1` each): `Category` (grouping), `Period (Time)` (grouping), `Values` (numeric measure), and optional `Theme Mode` (measure). |
+| **Data Ceilings (`dataViewMappings`)** | Data model retains the **top `300` categories** (category truncation shows no Rankora notice). Periods load in **windows of `100`**, with up to **`24` further requests** (a partial-data notice appears if period loading stops early). Bars and lines each expose **Top N `1–50`**. |
+| **Missing Values (`No data`) vs Zero (`0`)** | Genuine `0` displays as `0` with a rank badge and period share. A blank observation displays **`No data`** (or an em dash `—` with `"No data"` tooltip when bar space is tight), omits the rank badge and share, adds nothing to the period total, and leaves a **gap** in the historical line (no area fill under gaps; isolated points render as a small dot; line end labels sit on the last observed point). **Ranking semantics:** a blank still ranks as **`0`** internally, so it ranks ahead of negative values and can affect `Current leader` tracking when no entity exceeds `0`. |
+| **Line History Axis** | Ranked bars show per-period ordering, while the historical line plots **measure values over time** (not ordinal `1st, 2nd, 3rd` rank trajectories). |
+| **Period Sorting & Ties** | Numbers, dates, and all-numeric text sort by value. Other text keeps Power BI's order (use **Sort by column**). Equal values keep the order Power BI supplies. |
+| **Tooltips & Focus Capabilities** | Package `capabilities` declare **standard and report-page (`canvas`) tooltips**, **`supportsKeyboardFocus: true`**, **`supportsLandingPage: true`**, and **`supportsHighlight: false`** (cross-highlighting is not declared). |
+| **Privileges & Network Boundary** | Package `capabilities` declare **`privileges: []`** (empty — no special web access, local storage, or file export privileges). `1.0.0.1` strips scripts/event handlers/external refs from optional SVG icons, removes the background-image upload control, draws only embedded `data:` / `blob:` images, and ignores web URLs in background-image and colour settings. |
 
 ---
 
-## 2. Unsupported Capabilities
+## 2. Documented Limitations & Caveats
 
-The following features are **not supported** in Rankora `1.0.0.1` (confirmed across STAXAM documentation and OKVIZ technical metadata):
-
-- Ascending order ranking or **Bottom-N** ranking
-- Multiple ranking measures simultaneously
-- **Video or GIF export** *(PDF/PowerPoint exports capture a still frame; which frame is captured is unverified)*
-- **Playback position persistence** across report reloads or **Bookmarks**
-- Automatic **Power BI report theme detection** *(only the optional `Theme Mode` measure + `Follow header theme` toggle light/dark)*
-- **Power BI Conditional Formatting**, **Drill Down**, **Cross-highlighting**, **Multiple data-point selection**, **Sync Slicers / Is Slicer**, and **Standard Power BI Legend** capability *(uses visual-specific line legend option)*
-
----
-
-## 3. Visual Contrast & Layout Notes
-
-- **Faint unselected items & dark mode contrast:** When **Track a Leader** is active, **Dim the rest** can make unselected series and labels very faint. On dark backgrounds or compact tiles, grey axis text and dimmed labels can lose contrast (also noted in the independent [OKVIZ Review](https://okviz.com/review/staxamrankora/)). **Mitigation:** Reduce **Dim the rest**, test label contrast at your final report size, or use **Minimal** (`1.0.0.1` distinct dash patterns).
-- **Smooth transitions vs underlying observations:** Animated period interpolation smooths visual motion between loaded periods rather than inventing intermediate data points.
+- **Unsupported Features (documented on `staxam.com`):**
+  - Ascending ranking or **Bottom-N** ranking
+  - Multiple ranking measures simultaneously
+  - **Video or GIF export** *(PDF and PowerPoint capture a still frame; which frame is captured is unverified)*
+  - **Playback position persistence** after a reload or **Bookmark**
+  - Automatic **Power BI report theme detection** *(only the optional `Theme Mode` measure + `Follow header theme` toggle light/dark)*
+  - Cross-highlighting (`supportsHighlight: false`)
+- **Leader Tracking Contrast (`Dim the rest`):** When **Track a Leader** is active, high **Dim the rest** values can make non-tracked categories look faint. Reduce **Dim the rest**, use **Minimal** (`1.0.0.1` adds distinct dash patterns and longer legend samples), and verify label contrast at final report size.
+- **Smooth Motion vs Observations:** Animated transitions interpolate between loaded periods visually and do not create intermediate data points.
+- **Microsoft Marketplace Capability Label Note:** The [Microsoft Marketplace Overview](https://marketplace.microsoft.com/en-us/product/uicomponents.staxam-rankora?tab=Overview) displays `"Can access external services or resources"`, whereas Rankora `1.0.0.1` declares an empty `privileges: []` array, contains no telemetry or network endpoints, and ignores web URLs (in `1.0.0.0`, only an author-entered web URL in background image triggered browser image requests). Organizations with strict tenant governance should review the [Rankora Privacy Policy](https://staxam.com/products/rankora/privacy/) and validate `1.0.0.1` in their own environment.
 
 ---
 
-## 4. Platform, Accessibility & Certification Status
+## 3. Unverified Platform Acceptance & Pending Scope
 
 | Area | Current Verified Status |
 | --- | --- |
-| **Power BI Desktop `2.157.879.0`** | Tested for import, filtering, formatting, and save/reopen (`1.0.0.1`). |
-| **Power BI Service, Mobile, Touch & Export** | Acceptance testing **unverified**. Test in your target environment before enterprise rollout. |
-| **High-Contrast Mode & Accessibility** | High-contrast capability is declared in metadata and the visual can receive keyboard focus, **but high-contrast acceptance, keyboard flow, and reduced-motion Power BI pass-through remain unverified**. |
-| **Arabic & RTL Layout** | English and Arabic strings are implemented with automated layout/string checks documented; **native Power BI Desktop RTL acceptance and native Arabic editorial review remain pending**. |
-| **Microsoft Power BI Certification** | **Pending** (not yet certified; OKVIZ Index shows `Certifications: None`). |
-
----
-
-## 5. Marketplace Capability Label vs Privacy Policy Note
-
-- The [Microsoft Marketplace Overview](https://marketplace.microsoft.com/en-us/product/uicomponents.staxam-rankora?tab=Overview) lists `"Can access external services or resources"` under visual capabilities.
-- Per the [STAXAM - Rankora Privacy Policy](https://staxam.com/products/rankora/privacy/) (updated `19 November 2026`) and the [OKVIZ Privacy Tab](https://okviz.com/index/staxamrankora/), Rankora declares an **empty privileges list** (no web access, local storage, or file export), contains no telemetry/network/cookie/storage code, and in `1.0.0.1` ignores web URLs in background-image and colour settings (whereas `1.0.0.0` allowed a report author to enter a web URL as a background image).
-- Any organization requiring strict tenant governance should review the official [Rankora Privacy Policy](https://staxam.com/products/rankora/privacy/) and test `1.0.0.1` in Power BI Desktop/Service per tenant policy.
+| **Power BI Desktop `2.157.879.0`** | **Verified baseline** for `1.0.0.1` import, filtering, formatting, and save/reopen. |
+| **Power BI Service, Mobile, Touch & Export** | Acceptance testing **unverified**. Test in your target deployment host before rollout. |
+| **High-Contrast Mode & Keyboard Flow** | `supportsKeyboardFocus: true` is declared, but **high-contrast acceptance, keyboard navigation flow, and Power BI pass-through of `prefers-reduced-motion` remain unverified**. |
+| **Arabic & RTL Acceptance** | English and Arabic strings are implemented with automated layout and string checks documented; **native Power BI Desktop RTL acceptance and native Arabic editorial review remain pending**. |
+| **Microsoft Power BI Certification** | **Pending** (certification request submitted; currently uncertified). |
