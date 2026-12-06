@@ -15,7 +15,11 @@
 - **Validated Official Sample Report (`1.0.0.1`):**
   - Download: [`rankoraBCE7F18D12B24BCAB6515AF33C5F292B.1.0.0.1.pbix`](https://customvisualspackages.powerbi.com/publishedpackages/rankoraBCE7F18D12B24BCAB6515AF33C5F292B.1.0.0.1.pbix)
   - Size: `308,802` bytes · SHA-256: `A70A58F12E7729F9510239CD2C743DBA1A09167DD9A780FA6F1EA193010459DA`
-  - Embedded visual verified inside package: `name: rankora`, `version: 1.0.0.1`, `guid: rankoraBCE7F18D12B24BCAB6515AF33C5F292B`, `privileges: []`
+  - Embedded visual & resource identity inside PBIX:
+    - `guid` / `visualType` / `resourcePackage`: `rankoraBCE7F18D12B24BCAB6515AF33C5F292B` (`type: CustomVisual`)
+    - Resource paths: `Report/CustomVisuals/rankoraBCE7F18D12B24BCAB6515AF33C5F292B/package.json` & `resources/rankoraBCE7F18D12B24BCAB6515AF33C5F292B.pbiviz.json`
+    - Embedded package identity: `name: rankora`, `displayName: Rankora`, `version: 1.0.0.1`, `author: STAXAM (support@staxam.com)`, `privileges: []`, `dataRoles: [category, period, measure, themeState]`
+    - Report pages (`Report/definition/pages/pages.json`): `Light Rankora` & `Dark Rankora` (using `rankoraBCE7F18D12B24BCAB6515AF33C5F292B`), plus `Hints & How to Use`
 
 ### Verified Changes in `1.0.0.1`
 

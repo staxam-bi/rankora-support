@@ -15,7 +15,11 @@
 - **ملف التقرير النموذجي الرسمي المتحقَّق منه (`1.0.0.1`):**
   - التنزيل: [`rankoraBCE7F18D12B24BCAB6515AF33C5F292B.1.0.0.1.pbix`](https://customvisualspackages.powerbi.com/publishedpackages/rankoraBCE7F18D12B24BCAB6515AF33C5F292B.1.0.0.1.pbix)
   - الحجم: `308,802` بايت · بصمة SHA-256: `A70A58F12E7729F9510239CD2C743DBA1A09167DD9A780FA6F1EA193010459DA`
-  - العنصر المضمّن داخل الحزمة: `name: rankora`، الإصدار `1.0.0.1`، المعرّف `rankoraBCE7F18D12B24BCAB6515AF33C5F292B`، قائمة `privileges: []`.
+  - هوية العنصر والمورد المضمّن داخل ملف `PBIX`:
+    - المعرّف `guid` / `visualType` / حزمة المورد `resourcePackage`: `rankoraBCE7F18D12B24BCAB6515AF33C5F292B` (`type: CustomVisual`)
+    - مسارات المورد: `Report/CustomVisuals/rankoraBCE7F18D12B24BCAB6515AF33C5F292B/package.json` و`resources/rankoraBCE7F18D12B24BCAB6515AF33C5F292B.pbiviz.json`
+    - بيانات الحزمة المضمّنة: `name: rankora`، `displayName: Rankora`، الإصدار `1.0.0.1`، الناشر `STAXAM (support@staxam.com)`، الصلاحيات `privileges: []`، الأدوار `dataRoles: [category, period, measure, themeState]`
+    - صفحات التقرير (`Report/definition/pages/pages.json`): `Light Rankora` و`Dark Rankora` (باستخدام `rankoraBCE7F18D12B24BCAB6515AF33C5F292B`)، بالإضافة إلى `Hints & How to Use`.
 
 ### التغييرات الموثّقة في `1.0.0.1`
 
