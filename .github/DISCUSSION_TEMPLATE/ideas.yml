@@ -1,0 +1,32 @@
+title: "[Idea]: "
+labels: ["product: rankora", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest a feature or workflow idea for **STAXAM - Rankora**.
+        Please use synthetic examples and avoid attaching confidential report assets.
+
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Which Reporting Task Would This Improve?
+      description: Describe the report goal, audience, and how you would use the enhancement.
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Suggested Behavior
+      description: Explain what control, formatting option, or visual behavior you are looking for.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: privacy_check
+    attributes:
+      label: Data Safety Confirmation
+      options:
+        - label: I confirm no confidential data, PBIX files, credentials, or personal information are included.
+          required: true

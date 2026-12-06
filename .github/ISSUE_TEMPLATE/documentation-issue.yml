@@ -1,0 +1,31 @@
+name: Documentation or Translation Issue (EN / AR)
+description: Report an unclear explanation, broken link, or English/Arabic accuracy issue in Rankora documentation.
+title: "[Docs]: "
+labels: ["product: rankora", "documentation", "triage"]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Documentation Language
+      options:
+        - English
+        - Arabic (العربية)
+        - Both English & Arabic
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Document Path or Website URL
+      description: "Example: docs/getting-started.ar.md or https://staxam.com/support/#support-rankora"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What Needs Correction or Clarification?
+      description: Quote the unclear section and explain what would make it accurate or clearer.
+    validations:
+      required: true

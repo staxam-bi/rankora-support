@@ -1,0 +1,43 @@
+name: Public Safety Guard
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  publication-safety:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check for forbidden binaries, secrets, and private references
+        shell: bash
+        run: |
+          set -euo pipefail
+          # 1. Block visual packages, reports, env/key files
+          forbidden_files=$(find . -maxdepth 5 -not -path './.git/*' \( \
+            -iname '*.pbiviz' -o -iname '*.pbix' -o -iname '*.pbip' -o \
+            -iname '*.env' -o -iname '*.dev.vars*' -o -iname '*.pem' -o \
+            -iname '*.key' -o -iname '*.pfx' -o -iname '*.p12' \
+          \))
+          if [ -n "$forbidden_files" ]; then
+            echo "ERROR: Forbidden file(s) detected in public support repository:"
+            echo "$forbidden_files"
+            exit 1
+          fi
+
+          # 2. Scan text content for private repo names, local paths, or secret prefixes
+          if grep -rnE \
+            '(Ahmed-M-Abdelkader/rankora|A-M-Abdelkader/rankora-certification|ui-components-power-bi-visual|staxam-platform|staxam-staging-deploy|staxam-product-support|D:\\Claude\\|C:\\Users\\|gho_[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)' \
+            --exclude-dir=.git --exclude=public-safety-guard.yml .; then
+            echo "ERROR: Prohibited private reference or credential pattern detected."
+            exit 1
+          fi
+
+          echo "Public safety checks passed."

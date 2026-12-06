@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Getting Started, FAQs & Known Issues
+    url: https://staxam.com/support/#support-rankora
+    about: Check the official Rankora documentation, practice CSV walkthrough, and documented limitations first.
+  - name: Confidential Data, Private Reports, or Security Issues (support@staxam.com via staxam.com/contact)
+    url: https://staxam.com/contact/
+    about: Never post confidential PBIX files, credentials, tenant IDs, or personal data on GitHub. Email support@staxam.com privately.
+  - name: Get STAXAM - Rankora on Microsoft AppSource
+    url: https://marketplace.microsoft.com/en-us/product/uicomponents.staxam-rankora?tab=Overview
+    about: Official free distribution channel for STAXAM - Rankora.

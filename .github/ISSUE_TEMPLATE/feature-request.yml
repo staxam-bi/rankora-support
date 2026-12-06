@@ -1,0 +1,42 @@
+name: Feature Request
+description: Propose an improvement or capability for STAXAM - Rankora based on a reporting task.
+title: "[Feature]: "
+labels: ["product: rankora", "enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share what reporting question or workflow you want to solve with **STAXAM - Rankora**.
+        Please note that Rankora is a standalone free visual separate from STAXAM BI Components, and [documented boundaries](https://staxam.com/products/rankora/#rankora-limitations) already list unsupported items (such as ascending sort, bottom-N, multiple ranking measures, and video/GIF export).
+
+  - type: textarea
+    id: task
+    attributes:
+      label: Reporting Task & Problem Statement
+      description: Describe the reporting outcome you need, using synthetic/invented examples.
+    validations:
+      required: true
+
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Proposed Capability or Behavior
+      description: Explain how Rankora could address this task cleanly inside Power BI.
+    validations:
+      required: true
+
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Current Workarounds Tried
+      description: Mention any formatting settings, DAX measures, or Power BI configuration you tried.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy_check
+    attributes:
+      label: Confidentiality Confirmation
+      options:
+        - label: I confirm this submission uses only synthetic/invented examples and contains NO confidential report data, credentials, or personal information.
+          required: true

@@ -1,0 +1,93 @@
+name: Bug Report (Reproducible Defect)
+description: Report a reproducible defect in STAXAM - Rankora using synthetic/invented data only.
+title: "[Bug]: "
+labels: ["product: rankora", "bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue with **STAXAM - Rankora**.
+        - Please check [Known Issues](https://staxam.com/products/rankora/#rankora-limitations) and [Troubleshooting](https://staxam.com/support/#support-rankora) first.
+        - **Use invented/synthetic data only** (for example, `assets/rankora-practice-v1.csv`).
+        - **Never attach confidential `.pbix` files, credentials, access keys, tenant IDs, or personal/customer data.** For private support, email **`support@staxam.com`**.
+
+  - type: dropdown
+    id: version
+    attributes:
+      label: Rankora Version
+      description: Which published AppSource version are you using?
+      options:
+        - "1.0.0.1 (current AppSource release)"
+        - "1.0.0.0 (initial AppSource release)"
+        - "Unknown / not visible"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: host
+    attributes:
+      label: Power BI Host
+      description: "Where did you observe the issue? (Note: 1.0.0.1 is verified in Desktop 2.157.879.0; Service/Mobile acceptance is unverified.)"
+      options:
+        - Power BI Desktop
+        - Power BI Service (Browser)
+        - Power BI Mobile
+        - Power BI Embedded
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: host_version
+    attributes:
+      label: Host / Browser Version & OS
+      description: "Example: Power BI Desktop 2.157.879.0 (Windows 11) or Microsoft Edge 130 on Windows."
+      placeholder: "Power BI Desktop 2.157.879.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: direction
+    attributes:
+      label: Report Language & Layout Direction
+      options:
+        - English (LTR)
+        - Arabic (RTL)
+        - English / Other (Follow report locale)
+        - Arabic (Explicit RTL setting)
+    validations:
+      required: true
+
+  - type: textarea
+    id: fields
+    attributes:
+      label: Bound Fields & Data Shape (Field Names & Types Only)
+      description: Describe your Category, Period (Time), Values, and optional Theme Mode bindings using generic/invented names. Do NOT paste real customer values.
+      placeholder: |
+        - Category: Text (12 synthetic categories)
+        - Period (Time): Whole number (2020-2025, Don't summarize)
+        - Values: Decimal measure (includes negatives and blank cells)
+        - Theme Mode: Not bound
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce, Expected Result & Observed Result
+      description: Include relevant formatting settings (e.g., Top N, Layout mode, Track a Leader, Dim the rest, Number format).
+      placeholder: |
+        1. Import synthetic CSV...
+        2. Set ...
+        Expected: ...
+        Observed: ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: privacy_check
+    attributes:
+      label: Confidentiality & Synthetic Data Confirmation
+      options:
+        - label: I confirm this report uses only synthetic/invented data and contains NO confidential PBIX files, credentials, tenant IDs, or personal/customer data.
+          required: true

@@ -1,0 +1,40 @@
+title: "[Troubleshooting]: "
+labels: ["product: rankora", "question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share a troubleshooting question or verified workaround (sorting, `No data` / blanks, `Theme Mode`, number format strings, contrast, or RTL checks).
+        **Never include confidential PBIX files, tenant IDs, credentials, or customer data.**
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Period sorting & ties
+        - Blanks (No data), zeroes & negatives
+        - Top N & data loading limits
+        - Playback, Autoplay & reduced motion
+        - Number formats (1.0.0.0 vs 1.0.0.1)
+        - Theme Mode & contrast
+        - Arabic / RTL layout
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Observed Behavior & Synthetic Example
+      description: Include Rankora version, Power BI host, and anonymized steps.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: privacy_check
+    attributes:
+      label: Data Safety Confirmation
+      options:
+        - label: I confirm only synthetic/invented examples are included.
+          required: true

@@ -1,0 +1,44 @@
+title: "[Q&A]: "
+labels: ["product: rankora", "question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask a usage, field-binding, formatting, or Arabic/RTL setup question about **STAXAM - Rankora**.
+        - **Use synthetic/invented data only** (no confidential PBIX files, tenant IDs, credentials, or PII).
+        - For private assistance, email **`support@staxam.com`**.
+
+  - type: dropdown
+    id: version
+    attributes:
+      label: Rankora Version
+      options:
+        - "1.0.0.1"
+        - "1.0.0.0"
+        - "Not sure"
+    validations:
+      required: true
+
+  - type: input
+    id: host
+    attributes:
+      label: Power BI Host & Version
+      placeholder: "Power BI Desktop 2.157.879.0 / Power BI Service"
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: What Are You Trying to Achieve?
+      description: Describe your bound fields (Category, Period, Values, optional Theme Mode), what you tried, and what happened.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: privacy_check
+    attributes:
+      label: Data Safety Confirmation
+      options:
+        - label: I confirm no confidential data, PBIX files, credentials, or personal information are included.
+          required: true
