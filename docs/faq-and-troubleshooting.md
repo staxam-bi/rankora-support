@@ -29,7 +29,7 @@
 Rankora is designed to combine **racing ranked bars** (showing per-period order) with a **historical line chart** that plots the underlying **measure values over time** rather than ordinal rank positions.
 
 ### 7. Is Rankora Microsoft Power BI certified?
-**No — certification is pending.** Per [staxam.com/support/](https://staxam.com/support/) and [staxam.com/resources/publishing/](https://staxam.com/resources/publishing/), Rankora's Power BI certification request is pending.
+**Yes.** Microsoft lists Rankora as [Power BI Certified](https://marketplace.microsoft.com/en-us/product/uicomponents.staxam-rankora?tab=Overview).
 
 ### 8. Should I use Rankora or BI Components?
 - Choose **Rankora** when showing how a ranking changes over time with historical measure context beside it (free, AppSource only).

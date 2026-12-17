@@ -11,7 +11,7 @@
 - **Microsoft Marketplace Updated Date:** `2026-11-25`
 - **Privacy Policy Last Updated:** `2026-11-19`
 - **Verified Host Baseline:** Power BI Desktop `2.157.879.0` (import, filtering, formatting, and save/reopen)
-- **Certification Status:** Power BI certification request is pending (currently uncertified)
+- **Certification Status:** [Power BI Certified](https://marketplace.microsoft.com/en-us/product/uicomponents.staxam-rankora?tab=Overview)
 - **Validated Official Sample Report (`1.0.0.1`):**
   - Download: [`rankoraBCE7F18D12B24BCAB6515AF33C5F292B.1.0.0.1.pbix`](https://customvisualspackages.powerbi.com/publishedpackages/rankoraBCE7F18D12B24BCAB6515AF33C5F292B.1.0.0.1.pbix)
   - Size: `308,802` bytes · SHA-256: `A70A58F12E7729F9510239CD2C743DBA1A09167DD9A780FA6F1EA193010459DA`

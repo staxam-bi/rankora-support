@@ -29,7 +29,7 @@
 صُمّم Rankora ليجمع بين **الأعمدة المتسابقة** (التي تُظهر ترتيب الفترة الحالية) و**السجل الخطي** الذي يرسم **قيم المقياس عبر الزمن** وليس أرقام الرتب الترتيبية.
 
 ### 7. هل Rankora معتمد لدى Power BI؟
-**لا — طلب الاعتماد قيد المراجعة.** وفق [staxam.com/ar/support/](https://staxam.com/ar/support/) و[دليل النشر](https://staxam.com/ar/resources/publishing/)، فإن طلب اعتماد Rankora لدى Power BI قيد المراجعة حاليًا.
+**نعم.** Rankora [معتمد من Microsoft لـ Power BI](https://marketplace.microsoft.com/en-us/product/uicomponents.staxam-rankora?tab=Overview).
 
 ### 8. متى أستخدم Rankora ومتى أختار BI Components؟
 - استخدم **Rankora** لعرض كيف يتغيّر الترتيب عبر الزمن مع السجل الخطي لقيم المقياس بجانبه (مجاني عبر AppSource).

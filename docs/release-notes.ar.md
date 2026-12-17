@@ -11,7 +11,7 @@
 - **تاريخ التحديث في Microsoft Marketplace:** `2026-11-25`
 - **تاريخ تحديث سياسة الخصوصية:** `2026-11-19`
 - **بيئة الاختبار الموثّقة:** `Power BI Desktop 2.157.879.0` (الاستيراد والتصفية والتنسيق والحفظ وإعادة الفتح)
-- **حالة الاعتماد:** طلب اعتماد Power BI قيد المراجعة (غير معتمد بعد)
+- **حالة الاعتماد:** Rankora [معتمد من Microsoft لـ Power BI](https://marketplace.microsoft.com/en-us/product/uicomponents.staxam-rankora?tab=Overview)
 - **ملف التقرير النموذجي الرسمي المتحقَّق منه (`1.0.0.1`):**
   - التنزيل: [`rankoraBCE7F18D12B24BCAB6515AF33C5F292B.1.0.0.1.pbix`](https://customvisualspackages.powerbi.com/publishedpackages/rankoraBCE7F18D12B24BCAB6515AF33C5F292B.1.0.0.1.pbix)
   - الحجم: `308,802` بايت · بصمة SHA-256: `A70A58F12E7729F9510239CD2C743DBA1A09167DD9A780FA6F1EA193010459DA`

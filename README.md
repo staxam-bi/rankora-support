@@ -41,7 +41,7 @@ Official public documentation, release notes, known behaviors, issue tracker, an
 | **Latest Version** | **1.0.0.1** (Marketplace updated `2026-11-25`) |
 | **Tested Host Baseline** | Power BI Desktop `2.157.879.0` (import, filtering, formatting, save/reopen) |
 | **Official Sample PBIX (`1.0.0.1`)** | `308,802` bytes · SHA-256 `A70A58F12E7729F9510239CD2C743DBA1A09167DD9A780FA6F1EA193010459DA` |
-| **Power BI Certification** | Pending (certification request submitted; currently uncertified) |
+| **Power BI Certification** | [Power BI Certified](https://marketplace.microsoft.com/en-us/product/uicomponents.staxam-rankora?tab=Overview) |
 | **Languages** | English and Arabic strings implemented (`native Desktop RTL acceptance remains pending`) |
 | **Distribution** | Exclusively via [Microsoft AppSource / Marketplace](https://marketplace.microsoft.com/en-us/product/uicomponents.staxam-rankora?tab=Overview) |
 
@@ -87,6 +87,6 @@ Official public documentation, release notes, known behaviors, issue tracker, an
 
 **STAXAM - Rankora** عنصر مرئي مستقل ومجاني بالكامل لـ **Microsoft Power BI** يجمع بين الأعمدة المتسابقة والسجل الخطي للقيم عبر الزمن، وهو منفصل عن مجموعة **STAXAM BI Components** المكوّنة من 13 عنصرًا.
 
-- **الإصدار الحالي:** `1.0.0.1` (مُختبَر في `Power BI Desktop 2.157.879.0`، وطلب اعتماد Power BI قيد المراجعة).
+- **الإصدار الحالي:** `1.0.0.1` (مُختبَر في `Power BI Desktop 2.157.879.0`). Rankora [معتمد من Microsoft لـ Power BI](https://marketplace.microsoft.com/en-us/product/uicomponents.staxam-rankora?tab=Overview).
 - **الإتاحة:** مجاني بالكامل وحصريًا عبر [Microsoft AppSource](https://marketplace.microsoft.com/en-us/product/uicomponents.staxam-rankora?tab=Overview).
 - **قنوات الدعم:** راجع التوثيق العربي في `docs/`، أو اطرح سؤالًا عبر [النقاشات (Q&A)](https://github.com/staxam-bi/rankora-support/discussions/new?category=q-a)، أو أبلغ عن خلل ببيانات افتراضية عبر [قالب البلاغات](https://github.com/staxam-bi/rankora-support/issues/new?template=bug-report.yml). وللمسائل السرّية أو الأمنية راسل **`support@staxam.com`** (قناة الدعم الخاصة الوحيدة).
